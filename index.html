@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4f8f9">
+  <meta name="description" content="Lernapp zum Thema Geld mit Übungen in den Niveaustufen A bis K.">
+  <title>Geld lernen – Übungsapp</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Geld lernen">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="source-data.js"></script>
+  <script defer src="product-data.js"></script>
+  <script defer src="arasaac.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <button id="home" class="brand" aria-label="Zur Startseite"><span class="brand-icon">€</span><span>Geld lernen<small>Übungen A–K</small></span></button>
+  <div class="top-actions">
+    <button id="speechToggle" class="outline speech-toggle" aria-pressed="true"><span id="speechIcon">🔊</span><span id="speechLabel">Sprache an</span></button>
+    <button id="historyBtn" class="outline icon-only" aria-label="Protokolle und Lernverlauf" title="Protokolle und Lernverlauf">📊</button>
+    <button id="infoBtn" class="outline icon-only" aria-label="Informationen"><span class="symbol">i</span></button>
+  </div>
+</header>
+<main id="app"></main>
+<dialog id="infoDialog">
+  <h2>Informationen zur Lernapp</h2>
+  <section><h3>Inhalt</h3><p>Diese Lernapp enthält Übungen zum Thema Geld in den Niveaustufen A bis K: Tauschübungen, Kartei „Mit Geld bezahlen“, Kartei „Geld zählen und notieren“, Domino 1, Duo 1, Domino 2, Duo 2, Würfelspiel 1, Würfelspiel 2 und Bezahlen nach Ansage.</p></section>
+  <section><h3>Protokoll</h3><p>Am Ende einer Übung kann ein Protokoll mit Name, Übung, Niveau, Datum und Uhrzeit als Datei geteilt oder gespeichert werden. Auf dem iPad erscheint dafür – wenn verfügbar – das Teilen-Menü, z. B. für AirDrop.</p></section>
+  <section><h3>Offline</h3><p>Die App wird über GitHub Pages bereitgestellt. Die sieben eigenen Warenbilder sind bereits enthalten. Die ARASAAC-Warenbilder müssen bei der ersten Nutzung online heruntergeladen und gespeichert werden. Dafür werden nur die Artikel-Suchwörter an ARASAAC übermittelt, keine Schülernamen. Anschließend stehen die erfolgreich geladenen Piktogramme auch offline zur Verfügung.</p><button class="primary" id="saveArasaacImages" type="button">⤓ ARASAAC-Bilder für offline laden</button><p id="arasaacProgress" aria-live="polite">Bilder noch nicht geprüft.</p><p id="offline-status">Offline-Bereitschaft wird geprüft.</p></section>
+  <section><h3>Gestaltung und Bildnachweise</h3><p>Inhalt und Aufbau orientieren sich an <b>PERSEN – Der sichere Umgang mit Geld, Band 1</b>. Die Waren und Preise bleiben unverändert. Sieben Warenbilder wurden eigens für diese App erstellt (Fußball, Brezel, Getränkedose, Smiley-Anstecker, Fruchtgummi-Fläschchen, Schaumkuss, Stiftebox). Alle übrigen Warenbilder werden direkt aus dem Piktogrammkatalog ARASAAC geladen.</p><p><b>Piktogramme:</b> Sergio Palao; Herkunft: <a href="https://arasaac.org" target="_blank" rel="noopener">ARASAAC</a>; Eigentümer: Regierung von Aragón (Spanien); Lizenz: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.de" target="_blank" rel="noopener">CC BY-NC-SA</a>. Nur nichtkommerzielle Nutzung; Weitergabe unter gleichen Bedingungen.</p><p>Geldabbildungen: <a href="https://picto.kits.app/" target="_blank" rel="noopener">picto.kits.app</a>.</p></section>
+  <button class="primary close">✓ Schließen</button>
+</dialog>
+
+<dialog id="exportDialog">
+  <h2>Protokoll senden oder speichern</h2>
+  <section>
+    <h3>Name</h3>
+    <p>Bitte Namen eingeben. Er erscheint im Dateinamen.</p>
+    <input id="exportName" type="text" autocomplete="name" placeholder="Name eingeben">
+  </section>
+  <div class="dialog-actions">
+    <button class="outline" id="cancelExport">✕ Abbrechen</button>
+    <button class="primary" id="confirmExport">✓ Weiter</button>
+  </div>
+</dialog>
+<dialog id="zoomDialog"><h2 id="zoomTitle"></h2><div id="zoomFace"></div><button class="primary close">✓ Schließen</button></dialog>
+<dialog id="historyDialog"><h2>Protokolle und Lernverlauf</h2><p>Die bearbeiteten Aufgaben werden auf diesem Gerät gespeichert. Namen werden beim bisherigen Datei-Export übernommen.</p><div class="history-filters"><label>Übung <select id="historyFilter"></select></label><label>Niveau <select id="historyLevel"></select></label><label>Name <select id="historyName"></select></label></div><p id="historyStatus" aria-live="polite"></p><details><summary>📊 Erfolgsverlauf anzeigen</summary><p>Richtige bearbeitete Aufgaben je Übungsdurchgang. Bei Domino und Duo zählt das vollständige Spiel als eine Aufgabe; Fehlversuche stehen im Protokoll.</p><div id="historyChart"></div></details><div id="historyList"></div><div class="dialog-actions"><button class="outline" id="clearHistory">Protokolle löschen</button><button class="primary close">✓ Schließen</button></div></dialog>
+</body>
+</html>
